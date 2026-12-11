@@ -1,0 +1,20 @@
+[package]
+name = "nestrs-store-kit"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+description = "PostgreSQL and MySQL transactions, migrations and CLI for Nest Rust stores"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-store-kit"
+
+[lib]
+name = "nest_store_kit"
+path = "index.rs"
+
+[dependencies]
+sqlx = { version = "0.8.6", default-features = false, features = ["postgres", "mysql", "runtime-tokio-rustls", "json"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
